@@ -32,25 +32,28 @@ The outputs of scripts 20 and 21 are also deposited in the dataset (Zenodo), so 
 
 ## Scripts and manuscript sections
 
+Figure, table and section numbers refer to the second revision of the manuscript (JSTARS-2026-03945.R2), in which most result tables were replaced by figures; their values are in Tables S6–S18 of the Supplementary Material.
+
 | Script | What it does | Manuscript |
 |---|---|---|
 | `common.py` | Data loading, spatial folds (10-km blocks, stratified group k-fold), 2-km buffer | — |
 | `01_purity_recompute.py` | Purity ($P_{label}$, $P_{dominant}$) after merging Cerrado into Grassland | III-F, IV-A |
 | `02_audit_sample.py` | Stratified sample for the blind audit (10 classes × 3 purity ranges × 10) | III-I |
 | `03_common_test_random_vs_spatial.py`, `04_common_test_analysis.py` | Common unfiltered test set; random vs spatial folds | III-H |
-| `05_manual_test_prepare.py`, `06_manual_test_run.py`, `07_manual_test_analysis.py` | Independent manual test set and controlled comparison of label sources | IV-E, Table XI |
+| `05_manual_test_prepare.py`, `06_manual_test_run.py`, `07_manual_test_analysis.py` | Independent manual test set and controlled comparison of label sources | IV-E, Fig. 15 |
 | `08_pipeline1_feature_selection_leakage.py` | Pipeline 1 feature selection inside vs outside training partitions | III-H |
 | `09_mapbiomas_year_check.py`, `10_mapbiomas_year_check_interior.py` | Verification of MapBiomas collection and year | III-B, Table S1 |
-| `11_nested_threshold_selection.py` | Nested selection of the purity threshold and threshold curve | IV-C, Tables VII–VIII |
-| `12_relabeling_strategies.py` | Dominant-class relabeling (with and without filter) | IV-D, Table X |
-| `13_audit_analysis.py` | Blind audit: agreement, weighting, causes of disagreement | IV-F, Tables XII–XIII |
-| `14_threshold_and_strategy_analysis.py` | Tables of thresholds, purity ranges, strategies and audit agreement with CIs | IV-C, IV-D, Tables VII–X |
-| `15_model_comparison_run.py`, `16_model_comparison_stats.py` | RF flat, XGBoost flat and hierarchical with identical folds; ablation; block bootstrap; Nadeau–Bengio tests with Holm | IV-G, IV-H, Tables XIV–XVI |
-| `17_tables_and_figures.py` | Figures and class-wise tables | Figs. 7–10, Table IX |
+| `11_nested_threshold_selection.py` | Nested selection of the purity threshold and threshold curve | IV-C, Figs. 11–12 |
+| `12_relabeling_strategies.py` | Dominant-class relabeling (with and without filter) | IV-D, Fig. 14 |
+| `13_audit_analysis.py` | Blind audit: agreement, weighting, causes of disagreement | IV-F, Fig. 16 |
+| `14_threshold_and_strategy_analysis.py` | Tables of thresholds, purity ranges, strategies and audit agreement with CIs | IV-C, IV-D, Figs. 11–14 |
+| `15_model_comparison_run.py`, `16_model_comparison_stats.py` | RF flat, XGBoost flat and hierarchical with identical folds; ablation; block bootstrap; Nadeau–Bengio tests with Holm | IV-G, IV-H, Figs. 17, 19 |
+| `17_tables_and_figures.py` | Purity figures, confusion matrix and class-wise tables | Figs. 8, 9, 18; Tables S4, S5, S11 |
 | `18_gee_verification_s2_embeddings.js` | Earth Engine check of the Sentinel-2 product (L2A vs L1C, compositing alternatives) and of the embedding aggregation (mean vs median) on 33 polygons encoded in the script | III-B, Supplementary |
 | `20_extract_corrected_indices.py` | Spectral indices recomputed from reflectance, (DN − 1000)/10000, removing the Sentinel-2 radiometric offset; also reproduces the original (offset) values for checking | III-B, Supplementary |
 | `21_extract_manual_features_slic.py` | Attributes of the 1,395 manual samples extracted over their SLIC objects with the same procedure as Pipeline 2 | III-H, IV-E |
 | `22_build_corrected_inputs.py` | Replaces the 64 index columns of the Pipeline 2 table and the attributes of the manual samples by the corrected values | III-B, III-H |
+| `23_figures_revision2.py` | Figures that replace the result tables in the second revision (class hierarchy, Pipeline 1, threshold curve, purity ranges, class-wise F1, label strategies, manual test, audit, model comparison, ablation); prints every plotted value | Figs. 5, 10–17, 19; Tables S6–S18 |
 | `19_second_interpreter_and_imagery_dates.py` | Second-interpreter agreement (Cohen's kappa) and sensitivity of the audit to the availability of 2023 imagery | III-I, IV-F, V-G |
 
 ## Results
