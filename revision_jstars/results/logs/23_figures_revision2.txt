@@ -1,0 +1,116 @@
+saved results/figs/fig_r2_hierarchy.pdf
+
+=== Pipeline 1 ===
+           model  Balanced acc.  Macro-F1  Kappa
+0  Random Forest          0.959     0.929  0.917
+1            SVM          0.957     0.926  0.913
+2  Decision Tree          0.956     0.925  0.912
+3         AdaBag          0.950     0.914  0.900
+4            KNN          0.940     0.895  0.879
+5            MLP          0.736     0.554  0.470
+saved results/figs/fig_r2_pipeline1.pdf
+
+=== threshold ===
+   tau  n_train     pt    dom    man  man_ba
+0  0.0    13932  0.506  0.511  0.865   0.862
+1  0.5     6163  0.416  0.617  0.860   0.860
+2  0.6     5224  0.401  0.601  0.850   0.852
+3  0.7     4323  0.384  0.584  0.840   0.843
+4  0.8     3363  0.371  0.571  0.844   0.847
+5  0.9     2278  0.328  0.516  0.797   0.810
+saved results/figs/fig02_threshold_curve_rev.pdf
+
+=== purity range ===
+             range      n  No filter  tau=0.6
+0           $<0.4$   7998      0.292    0.126
+1      $0.4$–$0.6$   2360      0.511    0.494
+2      $0.6$–$0.8$   2214      0.629    0.664
+3       $\geq 0.8$   3992      0.700    0.774
+4              All  16564      0.506    0.401
+5  $\geq 0.6$ only   6206      0.686    0.735
+saved results/figs/fig_r2_purity_range.pdf
+
+=== fig_r2_perclass_full.pdf ===
+strategy        Point labels  Filter 0.6  Dominant relabel
+class                                                     
+Forest                  0.57        0.54              0.53
+Eucalyptus              0.63        0.53              0.46
+Pasture                 0.56        0.54              0.53
+Grassland               0.37        0.31              0.29
+Agriculture             0.34        0.22              0.21
+Bare Soil               0.43        0.06              0.08
+Mining                  0.39        0.39              0.42
+Urban Area              0.57        0.52              0.52
+Rock Outcrop            0.52        0.43              0.38
+Rivers & Lakes          0.70        0.46              0.38
+saved results/figs/fig_r2_perclass_full.pdf
+
+=== strategies ===
+                                     strategy  n_train     pt    dom    man   a10  a10lo  a10hi    a7  a7lo  a7hi
+0                                Point labels    13932  0.506  0.511  0.865  46.7   39.3   54.6  65.7  59.4  71.4
+1                  Purity filter ($\tau=0.6$)     5224  0.401  0.601  0.850  53.0   45.3   59.5  74.4  68.5  80.5
+2                   Dominant-class relabeling    13932  0.382  0.629  0.826  57.7   50.9   63.9  77.3  71.6  82.8
+3  Relabeling, $P_{\mathrm{dominant}}\geq0.5$    11234  0.374  0.622  0.830  56.4   49.2   63.0  75.5  69.4  81.2
+saved results/figs/fig_r2_strategies.pdf
+
+=== manual macro-F1 (controlled design) ===
+{'Point labels': [0.857, 0.834, 0.875], 'Filter 0.6': [0.848, 0.824, 0.869], 'Dominant relabel': [0.832, 0.808, 0.853], 'Relabel + filter': [0.828, 0.802, 0.854], 'Manual labels': [0.922, 0.905, 0.937]}
+
+=== manual per-class ===
+strategy        Point labels  Filter 0.6  Dominant relabel  Relabel + filter  Manual labels
+class                                                                                      
+Forest                  0.85        0.84              0.84              0.83           0.90
+Eucalyptus              0.92        0.92              0.93              0.92           0.93
+Grassland Veg.          0.76        0.80              0.75              0.77           0.91
+Mining                  0.82        0.89              0.90              0.90           0.91
+Urban Area              0.96        0.95              0.97              0.94           0.96
+Rock Outcrop            0.80        0.76              0.73              0.73           0.94
+Rivers & Lakes          0.86        0.76              0.72              0.71           0.90
+saved results/figs/fig_r2_manual_test.pdf
+
+=== audit agreement (unweighted, Wilson) ===
+         range             ref   n  agree    lo    hi
+0       $<0.4$     Point label  97   19.6  12.9  28.6
+1       $<0.4$  Dominant class  97   54.6  44.7  64.2
+2  $0.4$–$0.6$     Point label  98   48.0  38.3  57.7
+3  $0.4$–$0.6$  Dominant class  98   49.0  39.3  58.7
+4    $\geq0.6$     Point label  97   69.1  59.3  77.4
+5    $\geq0.6$  Dominant class  97   69.1  59.3  77.4
+
+=== audit causes ===
+faixa3                                              baixa  media  alta
+c                                                                     
+Point not representative\n(dominant class matches)     50     10     0
+MapBiomas and point agree,\ninterpreter differs         4     36    29
+No MapBiomas label\nmatches                            20      4     0
+Recent land-cover change\n(2021–2023)                   4      1     1
+saved results/figs/fig_r2_audit.pdf
+
+=== models ===
+                        RF flat               XGB flat              XGB hier.
+f1_macro   [0.757, 0.74, 0.772]  [0.777, 0.759, 0.794]  [0.774, 0.755, 0.791]
+bal_acc    [0.76, 0.745, 0.775]   [0.766, 0.75, 0.782]   [0.76, 0.743, 0.777]
+acc       [0.868, 0.857, 0.878]  [0.888, 0.878, 0.898]  [0.883, 0.873, 0.893]
+kappa     [0.834, 0.823, 0.846]   [0.859, 0.847, 0.87]   [0.852, 0.84, 0.864]
+
+=== pairwise ===
+      metric         a         b    diff      lo      hi  p_holm
+0   f1_macro  XGB_flat   RF_flat  0.0204  0.0056  0.0366  0.1670
+1   f1_macro  XGB_hier   RF_flat  0.0170  0.0007  0.0331  0.3331
+2   f1_macro  XGB_hier  XGB_flat -0.0034 -0.0158  0.0087  0.8231
+3    bal_acc  XGB_flat   RF_flat  0.0062 -0.0071  0.0208  1.0000
+4    bal_acc  XGB_hier   RF_flat -0.0004 -0.0152  0.0144  1.0000
+5    bal_acc  XGB_hier  XGB_flat -0.0066 -0.0171  0.0036  1.0000
+6        acc  XGB_flat   RF_flat  0.0205  0.0140  0.0272  0.0081
+7        acc  XGB_hier   RF_flat  0.0151  0.0093  0.0214  0.0153
+8        acc  XGB_hier  XGB_flat -0.0053 -0.0096 -0.0007  0.1735
+9      kappa  XGB_flat   RF_flat  0.0241  0.0161  0.0325  0.0101
+10     kappa  XGB_hier   RF_flat  0.0173  0.0100  0.0252  0.0239
+11     kappa  XGB_hier  XGB_flat -0.0068 -0.0122 -0.0009  0.1683
+saved results/figs/fig_r2_models.pdf
+
+=== ablation ===
+         Spectral + topographic (216)  Embeddings only (64) All features combined (280)
+f1_macro        [0.742, 0.725, 0.756]  [0.757, 0.74, 0.774]       [0.774, 0.755, 0.791]
+bal_acc          [0.726, 0.71, 0.741]  [0.743, 0.726, 0.76]        [0.76, 0.743, 0.777]
+saved results/figs/fig_r2_ablation.pdf
